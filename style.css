@@ -1,0 +1,281 @@
+/* =========================
+   RESET & BASE
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #050816;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5, 8, 22, 0.85);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  padding: 15px 0;
+}
+
+nav a {
+  color: #cfd8ff;
+  text-decoration: none;
+  margin: 0 18px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+}
+
+nav a:hover {
+  color: #00eaff;
+  border-bottom: 2px solid #00eaff;
+  padding-bottom: 6px;
+}
+
+/* =========================
+   HERO / BANNER
+========================= */
+.banner {
+  height: 100vh;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(5, 8, 22, 0.6),
+      rgba(5, 8, 22, 0.95)
+    ),
+    url("../img/space1.jpg") center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+  animation: fadeDown 1.2s ease;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: #cfd8ff;
+  margin-bottom: 30px;
+  animation: fadeUp 1.2s ease;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.btn-explore {
+  display: inline-block;
+  padding: 14px 42px;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #00eaff, #00ffb3);
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: 0.35s ease;
+}
+
+.btn-explore:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px #00eaff;
+}
+
+/* =========================
+   CONTENT SECTION
+========================= */
+.content {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.content p {
+  max-width: 750px;
+  margin: auto;
+  color: #bfc9ff;
+  font-size: 1.05rem;
+}
+
+/* =========================
+   CLOCK
+========================= */
+#clock {
+  margin-top: 30px;
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   GALLERY (FINAL)
+========================= */
+.gallery {
+  padding: 80px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.gallery div {
+  background: rgba(255,255,255,0.05);
+  padding: 18px;
+  border-radius: 18px;
+  transition: 0.4s ease;
+}
+
+.gallery div:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 0 30px rgba(0,234,255,0.4);
+}
+
+.gallery img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.gallery p {
+  font-size: 0.95rem;
+  color: #cfd8ff;
+}
+
+/* =========================
+   FORM
+========================= */
+form {
+  width: 320px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  text-align: left;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #cfd8ff;
+}
+
+form input,
+form textarea {
+  margin-top: 6px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+form textarea {
+  resize: none;
+  height: 100px;
+}
+
+form button {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(90deg, #00eaff, #00ffb3);
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  box-shadow: 0 0 20px #00eaff;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  background: #030510;
+  text-align: center;
+  padding: 18px;
+  font-size: 0.85rem;
+  color: #8f9bff;
+}
+
+/* =========================
+   SCROLL ANIMATION
+========================= */
+.content, .gallery, footer {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.9s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+
+  nav a {
+    margin: 10px;
+    display: inline-block;
+  }
+}
+
+/* =========================
+   ANIMATION KEYFRAMES
+========================= */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
